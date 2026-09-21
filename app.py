@@ -1,3 +1,4 @@
+import os
 import smtplib
 from email.message import EmailMessage 
 import re 
@@ -16,8 +17,8 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 SESSION_TIMEOUT = 15 * 60
 app.secret_key = "PASTE-YOUR-GENERATED-KEY-HERE"
 
-EMAIL_ADDRESS = "amandaekpe5@gmail.com"
-EMAIL_APP_PASSWORD = "ycrm fkdp oxoy khhk"
+EMAIL_ADDRESS = os.environ.get("EMAIL_ADDRESS")
+EMAIL_APP_PASSWORD = os.environ.get("EMAIL_APP_PASSWORD")
 
 csrf = CSRFProtect(app)
 

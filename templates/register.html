@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Create Account - MandasGuard</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ MandasGuard</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="card" style="max-width: 550px; margin: 40px auto;">
+
+            <h1>Create Your Account 🔐</h1>
+
+            <p style="margin-bottom: 30px;">
+                Create a secure account protected by MandasGuard.
+            </p>
+
+            <form method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Choose a username"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div style="position: relative;">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a strong password"
+                            required
+                            style="padding-right: 50px;"
+                        >
+
+                        <button
+                            type="button"
+                            onclick="togglePassword('password')"
+                            style="position: absolute; right: 8px; top: 10px; padding: 7px 10px; background: transparent; color: #475569; box-shadow: none;"
+                        >
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+
+                    <div style="position: relative;">
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            placeholder="Confirm your password"
+                            required
+                            style="padding-right: 50px;"
+                        >
+
+                        <button
+                            type="button"
+                            onclick="togglePassword('confirm_password')"
+                            style="position: absolute; right: 8px; top: 10px; padding: 7px 10px; background: transparent; color: #475569; box-shadow: none;"
+                        >
+                            👁
+                        </button>
+                    </div>
+                </div>
+
+                <div style="background: #f1f5f9; padding: 18px; border-radius: 10px; margin-bottom: 25px;">
+                    <strong style="font-size: 14px;">Password requirements</strong>
+
+                    <p style="font-size: 13px; margin-top: 8px;">
+                        • At least 8 characters<br>
+                        • At least one uppercase letter<br>
+                        • At least one lowercase letter<br>
+                        • At least one number<br>
+                        • At least one special character
+                    </p>
+                </div>
+
+                <button type="submit" style="width: 100%;">
+                    🛡️ Create Secure Account
+                </button>
+
+            </form>
+
+            <p style="text-align: center; margin-top: 25px;">
+                Already have an account?
+                <a href="/login" style="color: #2563eb; text-decoration: none; font-weight: 600;">
+                    Sign in
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+        function togglePassword(id) {
+            const password = document.getElementById(id);
+
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+        }
+    </script>
+
+</body>
+</html>

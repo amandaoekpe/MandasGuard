@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>MandasGuard - Password Security</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ MandasGuard</div>
+
+        <div class="nav-links">
+            <a href="/login">Login</a>
+            <a href="/register">Create Account</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="card" style="text-align: center; margin-top: 70px; padding: 60px 40px;">
+
+            <div style="font-size: 60px; margin-bottom: 20px;">
+                🛡️
+            </div>
+
+            <h1 style="font-size: 40px;">
+                Welcome to MandasGuard
+            </h1>
+
+            <p style="font-size: 18px; max-width: 650px; margin: 15px auto 30px; line-height: 1.7;">
+                A password security and account protection system
+                designed to keep your account safe from unauthorized access.
+            </p>
+
+             <p style="font-size: 18px; max-width: 650px; margin: 15px auto 30px; line-height: 1.7;">
+                BY AMANDA EKPE
+            </p>
+
+            <div>
+                <a href="/login" class="btn">
+                    🔐 Login
+                </a>
+
+                <a
+                    href="/register"
+                    class="btn"
+                    style="margin-left: 10px; background: #0f172a;"
+                >
+                    Create Account
+                </a>
+            </div>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h2>🔒 Secure Passwords</h2>
+                <p>
+                    Passwords are securely hashed instead of being stored
+                    as plain text.
+                </p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>🚨 Account Protection</h2>
+                <p>
+                    Multiple failed login attempts can temporarily lock
+                    an account to prevent unauthorized access.
+                </p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>📊 Security Monitoring</h2>
+                <p>
+                    Track login attempts and important security events
+                    from your security dashboard.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Dashboard - MandasGuard</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡️ MandasGuard</div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/security">Security</a>
+            <a href="/change-password">Change Password</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="card">
+            <h1>Welcome, {{ username }}! 👋</h1>
+
+            <p>
+                Your account is protected by MandasGuard.
+                Manage your security settings and monitor your account activity.
+            </p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h2>🛡️ Security</h2>
+                <p>
+                    Monitor login attempts, security events and account protection.
+                </p>
+
+                <br>
+
+                <a href="/security" class="btn">
+                    View Security
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>🔑 Password</h2>
+                <p>
+                    Update your password and keep your account secure.
+                </p>
+
+                <br>
+
+                <a href="/change-password" class="btn">
+                    Change Password
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>🚪 Account</h2>
+                <p>
+                    Securely sign out of your MandasGuard account.
+                </p>
+
+                <br>
+
+                <a href="/logout" class="btn">
+                    Logout
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

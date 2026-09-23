@@ -1,6 +1,5 @@
 import os
-import smtplib
-from email.message import EmailMessage
+import resend
 import re
 import secrets
 from datetime import datetime, timedelta
@@ -23,9 +22,6 @@ app.secret_key = os.environ.get(
     "PASTE-YOUR-GENERATED-KEY-HERE"
 )
 
-EMAIL_ADDRESS = os.environ.get("EMAIL_ADDRESS")
-EMAIL_APP_PASSWORD = os.environ.get("EMAIL_APP_PASSWORD")
-
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 csrf = CSRFProtect(app)
@@ -36,13 +32,13 @@ csrf = CSRFProtect(app)
 # =========================
 
 def send_reset_email(to_email, reset_link):
-    msg = EmailMessage()
+    resend.api_key = os.environ.get("RESEND_API_KEY")
 
-    msg["Subject"] = "MandasGuard Password Reset"
-    msg["From"] = EMAIL_ADDRESS
-    msg["To"] = to_email
-
-    msg.set_content(f"""
+    resend.Emails.send({
+        "from": "MandasGuard <onboarding@resend.dev>",
+        "to": [to_email],
+        "subject": "MandasGuard Password Reset",
+        "text": f"""
 Hello,
 
 We received a request to reset your MandasGuard password.
@@ -56,11 +52,8 @@ This link will expire in 15 minutes.
 If you did not request a password reset, you can safely ignore this email.
 
 MandasGuard Security Team
-""")
-
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
-        smtp.login(EMAIL_ADDRESS, EMAIL_APP_PASSWORD)
-        smtp.send_message(msg)
+"""
+    })
 
 
 # =========================

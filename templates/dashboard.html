@@ -4,79 +4,141 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-    <title>Dashboard - MandasGuard</title>
+<title>Dashboard - MandasGuard</title>
+
+
 </head>
-
 <body>
 
-    <nav class="navbar">
-        <div class="logo">🛡️ MandasGuard</div>
+<nav class="navbar">
+    <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: middle; margin-right: 6px;">
+            <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+            <path d="M9 12L11 14L15 10"/>
+        </svg>
+        MandasGuard
+    </div>
 
-        <div class="nav-links">
-            <a href="/dashboard">Dashboard</a>
-            <a href="/security">Security</a>
-            <a href="/change-password">Change Password</a>
-            <a href="/logout">Logout</a>
-        </div>
-    </nav>
+    <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/security">Security</a>
+        <a href="/change-password">Change Password</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
 
-    <main class="container">
+<main class="container">
 
-        <div class="card">
-            <h1>Welcome, {{ username }}! 👋</h1>
+    <div class="card">
+
+        <h1>
+            Welcome, {{ username }}!
+            <svg width="25" height="25" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round"
+                 style="vertical-align: middle; margin-left: 5px;">
+                <path d="M8 12l2 2 6-6"/>
+                <circle cx="12" cy="12" r="9"/>
+            </svg>
+        </h1>
+
+        <p>
+            Your account is protected by MandasGuard.
+            Manage your security settings and monitor your account activity.
+        </p>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+            <h2>
+                <svg width="21" height="21" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 5px;">
+                    <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+                    <path d="M9 12L11 14L15 10"/>
+                </svg>
+                Security
+            </h2>
 
             <p>
-                Your account is protected by MandasGuard.
-                Manage your security settings and monitor your account activity.
+                Monitor login attempts, security events and account protection.
             </p>
-        </div>
 
-        <div class="dashboard-grid">
+            <br>
 
-            <div class="dashboard-card">
-                <h2>🛡️ Security</h2>
-                <p>
-                    Monitor login attempts, security events and account protection.
-                </p>
-
-                <br>
-
-                <a href="/security" class="btn">
-                    View Security
-                </a>
-            </div>
-
-            <div class="dashboard-card">
-                <h2>🔑 Password</h2>
-                <p>
-                    Update your password and keep your account secure.
-                </p>
-
-                <br>
-
-                <a href="/change-password" class="btn">
-                    Change Password
-                </a>
-            </div>
-
-            <div class="dashboard-card">
-                <h2>🚪 Account</h2>
-                <p>
-                    Securely sign out of your MandasGuard account.
-                </p>
-
-                <br>
-
-                <a href="/logout" class="btn">
-                    Logout
-                </a>
-            </div>
+            <a href="/security" class="btn">
+                View Security
+            </a>
 
         </div>
 
-    </main>
+        <div class="dashboard-card">
+
+            <h2>
+                <svg width="21" height="21" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 5px;">
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                Password
+            </h2>
+
+            <p>
+                Update your password and keep your account secure.
+            </p>
+
+            <br>
+
+            <a href="/change-password" class="btn">
+                Change Password
+            </a>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>
+                <svg width="21" height="21" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 5px;">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <path d="M16 17l5-5-5-5"/>
+                    <path d="M21 12H9"/>
+                </svg>
+                Account
+            </h2>
+
+            <p>
+                Securely sign out of your MandasGuard account.
+            </p>
+
+            <br>
+
+            <a href="/logout" class="btn">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
 
 </body>
 </html>

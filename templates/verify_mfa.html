@@ -7,22 +7,45 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 <title>Verify Identity - MandasGuard</title>
+
 </head>
 <body>
 
 <nav class="navbar">
-    <div class="logo">🛡️ MandasGuard</div>
+
+    <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: middle; margin-right: 6px;">
+            <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+            <path d="M9 12L11 14L15 10"/>
+        </svg>
+        MandasGuard
+    </div>
 
     <div class="nav-links">
         <a href="/">Home</a>
     </div>
+
 </nav>
 
 <main class="container">
 
     <div class="card" style="max-width: 500px; margin: 60px auto;">
 
-        <h1>Verify Your Identity</h1>
+        <h1>
+            Verify Your Identity
+            <svg width="24" height="24" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round"
+                 style="vertical-align: middle; margin-left: 4px;">
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                <path d="M12 14V17"/>
+            </svg>
+        </h1>
 
         <p style="margin-bottom: 30px;">
             Enter the 6-digit verification code sent to your registered email address.
@@ -52,12 +75,35 @@
 
             {% if error %}
             <div class="login-error">
-                ⚠️ {{ error }}
+
+                <svg width="17" height="17" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 5px;">
+                    <path d="M12 3L22 20H2L12 3Z"/>
+                    <path d="M12 9V13"/>
+                    <path d="M12 17H12.01"/>
+                </svg>
+
+                {{ error }}
+
             </div>
             {% endif %}
 
             <button type="submit" style="width: 100%;">
+
+                <svg width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 5px;">
+                    <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+                    <path d="M9 12L11 14L15 10"/>
+                </svg>
+
                 Verify Code
+
             </button>
 
         </form>

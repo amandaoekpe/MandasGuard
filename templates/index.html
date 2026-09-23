@@ -1,91 +1,150 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+```
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-    <title>MandasGuard - Password Security</title>
+<title>MandasGuard - Password Security</title>
+```
+
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="logo">🛡️ MandasGuard</div>
+```
+<nav class="navbar">
+    <div class="logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"
+             style="vertical-align: middle; margin-right: 6px;">
+            <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+            <path d="M9 12L11 14L15 10"/>
+        </svg>
+        MandasGuard
+    </div>
 
-        <div class="nav-links">
-            <a href="/login">Login</a>
-            <a href="/register">Create Account</a>
+    <div class="nav-links">
+        <a href="/login">Login</a>
+        <a href="/register">Create Account</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="card" style="text-align: center; margin-top: 70px; padding: 60px 40px;">
+
+        <div style="margin-bottom: 20px;">
+            <svg width="65" height="65" viewBox="0 0 24 24" fill="none"
+                 stroke="#2563eb" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+                <path d="M9 12L11 14L15 10"/>
+            </svg>
         </div>
-    </nav>
 
-    <main class="container">
+        <h1 style="font-size: 40px;">
+            Welcome to MandasGuard
+        </h1>
 
-        <div class="card" style="text-align: center; margin-top: 70px; padding: 60px 40px;">
+        <p style="font-size: 18px; max-width: 650px; margin: 15px auto 30px; line-height: 1.7;">
+            A password security and account protection system
+            designed to keep your account safe from unauthorized access.
+        </p>
 
-            <div style="font-size: 60px; margin-bottom: 20px;">
-                🛡️
-            </div>
+        <p style="font-size: 18px; max-width: 650px; margin: 15px auto 30px; line-height: 1.7;">
+            BY AMANDA EKPE
+        </p>
 
-            <h1 style="font-size: 40px;">
-                Welcome to MandasGuard
-            </h1>
+        <div>
+            <a href="/login" class="btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 5px;">
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                Login
+            </a>
 
-            <p style="font-size: 18px; max-width: 650px; margin: 15px auto 30px; line-height: 1.7;">
-                A password security and account protection system
-                designed to keep your account safe from unauthorized access.
+            <a
+                href="/register"
+                class="btn"
+                style="margin-left: 10px; background: #0f172a;"
+            >
+                Create Account
+            </a>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h2>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 6px;">
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                </svg>
+                Secure Passwords
+            </h2>
+
+            <p>
+                Passwords are securely hashed instead of being stored
+                as plain text.
             </p>
+        </div>
 
-             <p style="font-size: 18px; max-width: 650px; margin: 15px auto 30px; line-height: 1.7;">
-                BY AMANDA EKPE
+        <div class="dashboard-card">
+            <h2>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 6px;">
+                    <path d="M12 2L20 5V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V5L12 2Z"/>
+                    <path d="M12 8V12"/>
+                    <circle cx="12" cy="16" r="0.5"/>
+                </svg>
+                Account Protection
+            </h2>
+
+            <p>
+                Multiple failed login attempts can temporarily lock
+                an account to prevent unauthorized access.
             </p>
-
-            <div>
-                <a href="/login" class="btn">
-                    🔐 Login
-                </a>
-
-                <a
-                    href="/register"
-                    class="btn"
-                    style="margin-left: 10px; background: #0f172a;"
-                >
-                    Create Account
-                </a>
-            </div>
-
         </div>
 
-        <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <h2>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     style="vertical-align: middle; margin-right: 6px;">
+                    <path d="M4 19V5"/>
+                    <path d="M4 19H20"/>
+                    <path d="M7 15L10 11L13 13L18 7"/>
+                </svg>
+                Security Monitoring
+            </h2>
 
-            <div class="dashboard-card">
-                <h2>🔒 Secure Passwords</h2>
-                <p>
-                    Passwords are securely hashed instead of being stored
-                    as plain text.
-                </p>
-            </div>
-
-            <div class="dashboard-card">
-                <h2>🚨 Account Protection</h2>
-                <p>
-                    Multiple failed login attempts can temporarily lock
-                    an account to prevent unauthorized access.
-                </p>
-            </div>
-
-            <div class="dashboard-card">
-                <h2>📊 Security Monitoring</h2>
-                <p>
-                    Track login attempts and important security events
-                    from your security dashboard.
-                </p>
-            </div>
-
+            <p>
+                Track login attempts and important security events
+                from your security dashboard.
+            </p>
         </div>
 
-    </main>
+    </div>
+
+</main>
+```
 
 </body>
 </html>

@@ -3,31 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verify Identity - MandasGuard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+```
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<title>Verify Identity - MandasGuard</title>
+```
+
 </head>
 
 <body>
 
-    <div class="auth-container">
+```
+<nav class="navbar">
+    <div class="logo">🛡️ MandasGuard</div>
 
-        <div class="auth-card">
+    <div class="nav-links">
+        <a href="/">Home</a>
+    </div>
+</nav>
 
-            <h1>Verify Your Identity</h1>
+<main class="container">
 
-            <p>
-                A 6-digit verification code has been sent to your registered email.
-            </p>
+    <div class="card" style="max-width: 500px; margin: 60px auto;">
 
-            {% if error %}
-                <div class="login-error">
-                    {{ error }}
-                </div>
-            {% endif %}
+        <h1>Verify Your Identity</h1>
 
-            <form method="POST">
+        <p style="margin-bottom: 30px;">
+            Enter the 6-digit verification code sent to your registered email address.
+        </p>
 
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <div class="form-group">
 
                 <label for="code">Verification Code</label>
 
@@ -35,26 +45,36 @@
                     type="text"
                     id="code"
                     name="code"
+                    placeholder="Enter your 6-digit code"
                     maxlength="6"
                     minlength="6"
                     pattern="[0-9]{6}"
-                    placeholder="Enter 6-digit code"
+                    inputmode="numeric"
                     required
                 >
 
-                <button type="submit">
-                    Verify Code
-                </button>
+            </div>
 
-            </form>
+            {% if error %}
+            <div class="login-error">
+                ⚠️ {{ error }}
+            </div>
+            {% endif %}
 
-            <p class="auth-link">
-                The code expires in 5 minutes.
-            </p>
+            <button type="submit" style="width: 100%;">
+                Verify Code
+            </button>
 
-        </div>
+        </form>
+
+        <p style="text-align: center; margin-top: 25px; color: #64748b;">
+            Your verification code expires in 5 minutes.
+        </p>
 
     </div>
+
+</main>
+```
 
 </body>
 </html>

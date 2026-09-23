@@ -55,6 +55,27 @@ MandasGuard Security Team
 """
     })
 
+def send_mfa_code(to_email, code):
+    resend.api_key = os.environ.get("RESEND_API_KEY")
+
+    resend.Emails.send({
+        "from": "MandasGuard <onboarding@resend.dev>",
+        "to": [to_email],
+        "subject": "MandasGuard Verification Code",
+        "text": f"""
+Hello,
+
+Your MandasGuard verification code is:
+
+{code}
+
+This code will expire in 5 minutes.
+
+If you did not attempt to log in, please secure your account.
+
+MandasGuard Security Team
+"""
+    })
 
 # =========================
 # DATABASE
@@ -106,6 +127,16 @@ def init_db():
             username TEXT NOT NULL,
             event TEXT NOT NULL,
             event_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS mfa_codes (
+            id SERIAL PRIMARY KEY,
+            username TEXT NOT NULL,
+            code TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            used INTEGER DEFAULT 0
         )
     """)
 
@@ -345,14 +376,32 @@ def login():
                     (username,)
                 )
 
+                code = str(secrets.randbelow(900000) + 100000)
+
+                expires_at = datetime.utcnow() + timedelta(minutes=5)
+
+                cursor.execute(
+                    """
+                    INSERT INTO mfa_codes
+                    (username, code, expires_at)
+                    VALUES (%s, %s, %s)
+                    """,
+                    (
+                        username,
+                        code,
+                        expires_at.isoformat()
+                    )
+                )
+
                 conn.commit()
                 conn.close()
 
-                session["user_id"] = user["id"]
-                session["username"] = user["username"]
-                session["last_activity"] = time.time()
+                send_mfa_code(user["email"], code)
 
-                return redirect(url_for("dashboard"))
+                session["mfa_username"] = username
+                session["mfa_user_id"] = user["id"]
+
+                return redirect(url_for("verify_mfa"))
 
             # Wrong password
             failed_attempts = user["failed_attempts"] + 1
@@ -837,6 +886,92 @@ def reset_password(token):
 
     return render_template("reset_password.html")
 
+# =========================
+# MFA VERIFICATION
+# =========================
+
+@app.route("/verify-mfa", methods=["GET", "POST"])
+def verify_mfa():
+
+    if "mfa_username" not in session:
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+
+        code = request.form["code"].strip()
+
+        conn = get_db()
+
+        with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+
+            cursor.execute(
+                """
+                SELECT *
+                FROM mfa_codes
+                WHERE username = %s
+                AND code = %s
+                AND used = 0
+                ORDER BY id DESC
+                LIMIT 1
+                """,
+                (
+                    session["mfa_username"],
+                    code
+                )
+            )
+
+            mfa = cursor.fetchone()
+
+            if mfa is None:
+                conn.close()
+                return render_template(
+                    "verify_mfa.html",
+                    error="Invalid verification code."
+                )
+
+            expires_at = datetime.fromisoformat(
+                mfa["expires_at"]
+            )
+
+            if datetime.utcnow() > expires_at:
+                conn.close()
+                return render_template(
+                    "verify_mfa.html",
+                    error="Verification code has expired."
+                )
+
+            cursor.execute(
+                """
+                UPDATE mfa_codes
+                SET used = 1
+                WHERE id = %s
+                """,
+                (mfa["id"],)
+            )
+
+            cursor.execute(
+                """
+                INSERT INTO security_events
+                (username, event)
+                VALUES (%s, %s)
+                """,
+                (
+                    session["mfa_username"],
+                    "MFA verification successful"
+                )
+            )
+
+            conn.commit()
+
+        conn.close()
+
+        session["user_id"] = session.pop("mfa_user_id")
+        session["username"] = session.pop("mfa_username")
+        session["last_activity"] = time.time()
+
+        return redirect(url_for("dashboard"))
+
+    return render_template("verify_mfa.html")
 
 # =========================
 # LOGOUT

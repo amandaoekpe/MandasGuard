@@ -56,21 +56,13 @@ MandasGuard Security Team
     })
 
 def send_mfa_code(to_email, code):
-    import smtplib
-    from email.message import EmailMessage
+    resend.api_key = os.environ.get("RESEND_API_KEY")
 
-    email_address = os.environ.get("EMAIL_ADDRESS")
-    app_password = os.environ.get("EMAIL_APP_PASSWORD")
-
-    if not email_address or not app_password:
-        raise ValueError("Gmail email settings are missing.")
-
-    msg = EmailMessage()
-    msg["Subject"] = "MandasGuard Verification Code"
-    msg["From"] = f"MandasGuard <{email_address}>"
-    msg["To"] = to_email
-
-    msg.set_content(f"""
+    resend.Emails.send({
+        "from": "MandasGuard <onboarding@resend.dev>",
+        "to": ["amandamanwe@gmail.com"],
+        "subject": "MandasGuard Verification Code",
+        "text": f"""
 Hello,
 
 Your MandasGuard verification code is:
@@ -82,11 +74,8 @@ This code will expire in 5 minutes.
 If you did not attempt to log in, please secure your account.
 
 MandasGuard Security Team
-""")
-
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(email_address, app_password.replace(" ", ""))
-        server.send_message(msg)
+"""
+    })
         
 # =========================
 # DATABASE
